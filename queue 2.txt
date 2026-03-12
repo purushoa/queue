@@ -1,0 +1,17 @@
+from collections import deque
+
+queue = deque()
+
+while True:
+    user_input = input("Enter a number (or press Enter to stop): ")
+
+    if user_input == "":
+        break
+
+    number = int(user_input)
+    queue.append(number)
+
+    if len(queue) > 5:
+        queue.popleft()
+
+print("Last 5 numbers:", list(queue))

@@ -1,0 +1,25 @@
+from collections import deque
+
+def reverse_first_three(queue):
+    if len(queue) < 3:
+        return queue
+
+    stack = []
+
+    for _ in range(3):
+        stack.append(queue.popleft())
+
+    result = deque()
+
+    while stack:
+        result.append(stack.pop())
+
+    while queue:
+        result.append(queue.popleft())
+
+    return result
+
+
+q = deque([1, 2, 3, 4, 5])
+new_q = reverse_first_three(q)
+print(list(new_q))
